@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Czy moja Bogini zostanie moją Walentynką?</title>
+<style>
+body {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  background: linear-gradient(#ffb6c1, #ffe6e6);
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.container, .love {
+  text-align: center;
+}
+
+h1 {
+  font-size: 2.2rem;
+  color: #d6336c;
+}
+
+.buttons {
+  margin-top: 30px;
+}
+
+button {
+  padding: 12px 30px;
+  font-size: 18px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  margin: 0 10px;
+  transition: transform 0.2s;
+}
+
+#yes {
+  background: #ff4d6d;
+  color: white;
+}
+
+#no {
+  background: #888;
+  color: white;
+}
+
+.hidden {
+  display: none;
+}
+
+.letter {
+  max-width: 600px;
+  background: rgba(255,255,255,0.85);
+  padding: 25px;
+  border-radius: 15px;
+  margin-top: 25px;
+  color: #333;
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+.heart {
+  position: fixed;
+  top: -20px;
+  font-size: 24px;
+  color: red;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="container" id="main">
+  <h1>Czy moja Bogini zostanie moją Walentynką? ❤️</h1>
+  <div class="buttons">
+    <button id="yes">Tak</button>
+    <button id="no">Nie</button>
+  </div>
+</div>
+
+<div class="love hidden" id="love">
+  <h1>koooocham cię ❤️</h1>
+  <div class="letter">
+    <p>
+Kocham Cię, moja wspaniała Bogini.<br><br>
+Dziękuję Ci za te wspaniałe 3 lata — czasem burzliwe, szczególnie w ostatnich dniach,
+ale mam nadzieję, że będzie już tylko lepiej.<br><br>
+Kocham Cię najmocniej na świecie… co ja mówię — we wszechświecie, hahaha.<br><br>
+Kocham również to, jak inteligentna jesteś.
+Jakie masz wspaniałe poczucie humoru — nie da się ustać obok Ciebie bez uśmiechu.<br><br>
+Kocham Cię za brak zaradności w niektórych momentach,
+bo przynajmniej wtedy wiem, że się do czegoś przydaję.<br><br>
+Za Twój piękny, szczery uśmiech — szeroki, ale i ten „do dołu” też, hahaha.<br>
+Za Twoje piękne oczka, które mówią więcej niż jakiekolwiek słowa.<br>
+I za to, jaki masz zajebisty styl, laska — hahaha.<br><br>
+Kocham Cię najmocniej ❤️
+    </p>
+  </div>
+</div>
+
+<audio id="music" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const yesBtn = document.getElementById("yes");
+const noBtn = document.getElementById("no");
+const main = document.getElementById("main");
+const love = document.getElementById("love");
+const music = document.getElementById("music");
+
+noBtn.addEventListener("mouseover", () => {
+  const x = Math.random() * 200 - 100;
+  const y = Math.random() * 200 - 100;
+  noBtn.style.transform = `translate(${x}px, ${y}px) scale(0.7)`;
+});
+
+yesBtn.addEventListener("click", () => {
+  main.classList.add("hidden");
+  love.classList.remove("hidden");
+  music.play();
+  startHearts();
+});
+
+function startHearts() {
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 5000);
+  }, 300);
+}
+</script>
+
+</body>
+</html>
